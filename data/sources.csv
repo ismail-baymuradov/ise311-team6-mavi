@@ -1,1 +1,5 @@
-product_id,product_name,product_source_url,image_path,image_source_url,date_accessed
+"product_id","product_name","product_source_url","image_path","image_source_url","date_accessed"
+"1","Marcus Jeans","","assets/images/marcus-1.jpg","",""
+"1","Marcus Jeans","","assets/images/marcus-2.jpg","",""
+"2","James Jeans","","assets/images/james-1.jpg","",""
+"2","James Jeans","","assets/images/james-2.jpg","",""

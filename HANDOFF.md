@@ -1,29 +1,286 @@
-# Data and handoff agreement
-Agree these names before coding so later pages can use earlier work directly. These are team implementation choices. If a name changes, update this file, the SQL and every affected page in the same handoff.
+# Team 6 — Technical Handover Agreement
 
-| Item | Agreed format |
-|---|---|
-| Database connection | Config.php starts/resumes the session and exposes a PDO connection named `$pdo`. Include it before any HTML. Setup uses local MySQL. |
-| Existing user | users(id, email, password_hash). Put a hash for a classroom-only account in the seed. Use password_verify at login. |
-| One catalogue product | products(id, name, description, price, fit, color). One row per colour/style listing. Price in TRY, stored as DECIMAL(10,2). |
-| Images | product_images(product_id, image_path, sort_order). Sort order 1 is the cover. Use repo-relative paths and commit the actual files. |
-| Sizes | product_sizes(product_id, size). Unique pair. Send size values as strings exactly as stored. |
-| Login session | `$_SESSION['user_id']` contains the signed-in user's DB id. Pages that require login return unauthenticated users to Index.php. |
-| Catalogue → details | `Shopping.php?id=17` illustrates the format. Store the most recent catalogue search/filters in the session so Back can restore the list. |
-| Basket write → read | `$_SESSION['basket'][product_id][size] = quantity`. Example: product 17, size 32, quantity 2. Read keys consistently even when PHP treats numeric sizes as integers. |
-| Basket changes | POST product_id, size and action. Summary actions: increment, decrement, delete. Price always comes from the database. Calculate monetary totals using integer kuruş or decimal arithmetic. |
-| Menu and back | Shared menu for home, catalogue and basket. Details return to the prior list, and summary returns to the last valid in-app detail/list page. Provide safe defaults for direct visits. Config.php is an include. |
-| Portable setup | Commit schema, seed and all required local asset files. Record installation and import in SETUP.md using exact paths. |
+## 1. Application Structure
 
-## Message to send
-Copy this into the pull request, then send the merged commit link to the next owner.
+All website files are located inside app/.
 
-> **From / to:** [names]  
-> **Branch / PR / merged commit:** [link]  
-> **New files and updated SQL or image paths:** [paths]  
-> **Start or reset locally:** [exact setup/import/launch steps, or unchanged SETUP.md section]  
-> **Reproduce my result:** [starting page → action → expected screen/value]  
-> **Inputs for your page:** [actual product ID, size, search criteria, price or session shape]  
-> **Report updated:** [sections, appendix, screenshot path and test IDs]  
-> **Open issue:** [what remains, owner, or none]  
-> **Your first task:** [one sentence]  
+Database scripts are located inside db/.
+
+Docker configuration is located in the repository root.
+
+Read SETUP.md for installation and execution.
+
+## 2. Shared Database Connection
+
+File:
+app/Config.php
+
+Provides:
+- PHP session initialization.
+- PDO database connection named $pdo.
+- Database credentials from Docker environment.
+
+Do not create a separate database connection.
+
+## 3. Authentication
+
+All internal shopping pages must begin with:
+
+    <?php
+    require_once 'includes/auth.php';
+    ?>
+
+This automatically loads Config.php and checks
+whether the user is authenticated.
+
+Unauthenticated users are redirected to Index.php.
+
+Session fields:
+
+    $_SESSION['user_id']
+    $_SESSION['email']
+    $_SESSION['basket']
+
+## 4. Shared Navigation
+
+Inside the HTML body, include:
+
+    <?php require 'includes/header.php'; ?>
+
+This provides Home, Products, Basket and Logout.
+
+Do not duplicate the navigation code.
+
+## 5. Shared Back Button
+
+Example:
+
+    <?php
+    $backUrl = 'Products.php';
+    require 'includes/back.php';
+    ?>
+
+Set $backUrl according to the page.
+
+Products.php:
+Return to Index.php.
+
+Shopping.php:
+Return to Products.php and restore filters.
+
+Summary.php:
+Return to the previous valid catalogue or detail
+page. Default to Products.php for direct visits.
+
+Use only validated internal destinations.
+
+## 6. Shared CSS
+
+Include this in the HTML head:
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+Available classes:
+
+- site-header
+- logo
+- container
+- primary-button
+- back-button
+- product-grid
+- product-card
+- product-info
+- price
+- error-message
+
+Extend the stylesheet when necessary without
+breaking existing pages.
+
+## 7. Database Agreement
+
+Database:
+mavi_shop
+
+Tables:
+
+users
+- id
+- email
+- password_hash
+
+products
+- id
+- name
+- description
+- price
+- fit
+- color
+
+product_images
+- id
+- product_id
+- image_path
+- sort_order
+
+product_sizes
+- id
+- product_id
+- size
+
+Prices are stored in TRY using DECIMAL(10,2).
+
+Each product represents one style/color listing.
+
+Image sort_order 1 is the catalogue cover.
+
+Example image path:
+
+    assets/images/marcus-1.jpg
+
+The actual image must exist under:
+
+    app/assets/images/marcus-1.jpg
+
+## 8. Catalogue to Product Details
+
+Use the product ID in the URL.
+
+Example:
+
+    Shopping.php?id=1
+
+Retrieve the selected product using a prepared
+SQL statement.
+
+Preserve catalogue search and filters in the
+session so that returning restores the list.
+
+## 9. Basket Session Agreement
+
+The basket must use this exact structure:
+
+    $_SESSION['basket'][product_id][size] = quantity;
+
+Example:
+
+    $_SESSION['basket'][1]['32'] = 2;
+    $_SESSION['basket'][1]['34'] = 1;
+    $_SESSION['basket'][2]['30'] = 1;
+
+Meaning:
+
+- Product 1, size 32, quantity 2.
+- Product 1, size 34, quantity 1.
+- Product 2, size 30, quantity 1.
+
+The same product with different sizes must
+remain in separate basket entries.
+
+PHP may convert numeric string keys to integers.
+Handle these consistently.
+
+Do not store product prices in the session.
+Retrieve current prices from the database.
+
+## 10. Basket Actions
+
+Use POST requests with:
+
+- product_id
+- size
+- action
+
+Supported Summary.php actions:
+
+- increment
+- decrement
+- delete
+
+Quantities must remain positive integers.
+
+Decrementing quantity 1 removes the entry.
+
+Calculate totals using integer kurus or
+accurate decimal arithmetic.
+
+Validate product IDs, sizes and actions.
+
+## 11. Initial Test Data
+
+Demo login:
+team_six@mavi.com
+password
+
+Product ID 1:
+Marcus Jeans
+1499.90 TRY
+Regular / Blue
+
+Product ID 2:
+James Jeans
+1699.90 TRY
+Slim / Black
+
+Available sizes for both:
+28, 30, 32, 34, 36
+
+These are initial sample product records.
+Verify product information against its source
+when completing the final catalogue.
+
+## 12. Database Changes
+
+All permanent database changes must be recorded
+in db/schema.sql or db/seed.sql.
+
+MySQL initialization scripts run only when a
+new database volume is created.
+
+To recreate the database after SQL changes:
+
+    docker compose down -v
+    docker compose up -d --build
+
+WARNING:
+This deletes the existing local database contents.
+Preserve required data before resetting.
+
+## 13. GitHub Handover
+
+Work sequentially on main.
+
+Before starting:
+
+    git pull origin main
+
+After completing code, report and tests:
+
+    git add .
+    git commit -m "Describe completed work"
+    git push origin main
+
+## 14. Handover Message
+
+From:
+To:
+GitHub commit:
+Completed functionality:
+New or modified files:
+Database changes:
+How to reproduce the result:
+Data needed by the next student:
+Report sections completed:
+Tests passed:
+Known issues:
+Next student's first task:
+
+## 15. Important
+
+GitHub transfers source code, SQL scripts,
+images, documentation and testing records.
+
+It does not transfer the running database
+volume or browser sessions.
+
+The database is recreated from SQL files.
+The basket is recreated by using the website.

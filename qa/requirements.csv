@@ -1,6 +1,6 @@
 "id","requirement","owner","test_id","status","evidence"
-"R1","Config.php connects to the local database","Ismayil","T1","Pending",""
-"R2","Existing-user login and session","Ismayil","T2","Pending",""
+"R1","Config.php connects to the local database","Ismayil","T1","Pass","T1: fresh Docker initialization, MySQL query results and successful welcome/login page (2026-12-13)"
+"R2","Existing-user login and session","Ismayil","T2","Pass","T2: valid and invalid login, session persistence and logout checks (2026-12-13)"
 "R3","Database-backed catalogue of 30 products with information and cover images","Yunus","T3","Pending",""
 "R4","Catalogue search","Yunus","T4","Pending",""
 "R5","Classification and two independent filters","Yunus","T5","Pending",""
