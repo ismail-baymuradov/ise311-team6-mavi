@@ -287,3 +287,57 @@ volume or browser sessions.
 
 The database is recreated from SQL files.
 The basket is recreated by using the website.
+
+## 16. Handover: Hakkı Emre to Tolga
+
+From: Hakkı Emre Şamlıoğlu
+To: Tolga Karabulut
+GitHub commit: the commit that adds app/Shopping.php (git log -1 -- app/Shopping.php)
+
+Completed functionality: product details, photo
+gallery, size selection, Add to Basket, return to
+the filtered catalogue.
+
+New files:
+
+- app/Shopping.php
+- app/assets/css/shopping.css
+- app/assets/js/shopping.js
+
+Database changes: none.
+
+How to reproduce the basket:
+
+1. Sign in with the demo account.
+2. Open http://localhost:8080/Shopping.php?id=1
+3. Add size 32 twice and refresh.
+4. Add size 34 once.
+
+Observed result:
+
+    $_SESSION['basket'][1][32] = 2;
+    $_SESSION['basket'][1][34] = 1;
+
+PHP stores these numeric size keys as integers.
+Cast them to string before comparing or printing.
+
+Unit price in MySQL: 1499.90 TRY.
+Expected total: 3 x 1499.90 = 4499.70 TRY.
+
+Tests passed: T6, T7, T8. All 30 catalogue cards
+opened the correct product (30/30).
+
+Evidence for T12, which Tolga closes: after opening
+product 23 from Regular + Blue, Back restored both
+filters and the same five products. A signed-out
+request for Shopping.php?id=1 went to Index.php.
+
+Known issues:
+
+- The two photos of product 1 show different jeans
+  (black, then blue). Product 2 has the same problem.
+  The image files need replacing.
+- The Basket and View Basket links return 404 until
+  app/Summary.php exists.
+
+Next student's first task: create app/Summary.php.

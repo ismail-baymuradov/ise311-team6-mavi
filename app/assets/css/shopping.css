@@ -1,0 +1,330 @@
+/* Shopping.php: product detail page (all classes start with pd-) */
+
+.pd-page {
+    padding: 20px 20px 60px;
+    font-size: 14px;
+    color: #000;
+}
+
+.pd-breadcrumb {
+    margin: 16px 0 12px;
+    font-size: 12px;
+    color: #717478;
+}
+
+.pd-breadcrumb > * + *::before {
+    content: "|";
+    margin: 0 6px;
+}
+
+.pd-breadcrumb a:hover {
+    color: #000;
+}
+
+.pd-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+/* Gallery */
+
+.pd-gallery {
+    display: flex;
+    gap: 10px;
+}
+
+.pd-thumbs {
+    display: flex;
+    flex: 0 0 64px;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pd-thumb {
+    padding: 0;
+    border: 1px solid transparent;
+    background: none;
+}
+
+.pd-thumb[aria-pressed="true"] {
+    border-color: #000;
+}
+
+.pd-thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.pd-stage {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    background: #f1f1f1;
+}
+
+.pd-stage > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.pd-arrow {
+    position: absolute;
+    top: 50%;
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    font-size: 24px;
+    line-height: 1;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
+}
+
+.pd-prev { left: 14px; }
+.pd-next { right: 14px; }
+
+.pd-counter {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    padding: 4px 10px;
+    background: #fff;
+    font-size: 12px;
+}
+
+/* Product information */
+
+.pd-info {
+    width: min(396px, 100% - 40px);
+    margin: 40px auto 0;
+}
+
+.pd-info h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0;
+}
+
+.pd-info p {
+    margin: 0;
+}
+
+.pd-info .pd-description {
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+.pd-info .pd-price {
+    margin: 20px 0;
+    font-size: 18px;
+}
+
+.pd-label {
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.pd-label b {
+    font-weight: 600;
+}
+
+.pd-swatch {
+    width: 66px;
+    height: 72px;
+    margin: 8px 0 20px;
+    padding: 6px;
+    border: 1px solid #000;
+    overflow: hidden;
+}
+
+/* Small copy of the cover photo; photos are framed differently, so no fabric zoom */
+.pd-swatch img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pd-sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 0;
+    border: 0;
+}
+
+.pd-sizes legend {
+    margin-bottom: 8px;
+    padding: 0;
+}
+
+.pd-sizes label {
+    position: relative;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.pd-sizes input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.pd-sizes span {
+    display: block;
+    min-width: 54px;
+    padding: 9px 10px;
+    border: 1px solid #d8d9da;
+    text-align: center;
+}
+
+.pd-sizes label:hover span {
+    border-color: #000;
+}
+
+.pd-sizes input:checked + span {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+}
+
+.pd-sizes input:focus-visible + span {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.pd-add {
+    width: 100%;
+    margin-top: 0;
+}
+
+.pd-info .pd-message {
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    font-size: 13px;
+}
+
+.pd-message.is-ok {
+    background: #eef6f0;
+    color: #14532d;
+}
+
+.pd-message.is-error {
+    background: #fff0f0;
+    color: var(--danger);
+}
+
+.pd-message a {
+    margin-left: 6px;
+    text-decoration: underline;
+}
+
+.pd-info .pd-in-basket {
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+.pd-in-basket span + span::before {
+    content: "· ";
+}
+
+.pd-fit {
+    margin-top: 32px;
+}
+
+.pd-fit-line {
+    position: relative;
+    height: 1px;
+    margin: 18px 6px 14px;
+    background: #b5b7ba;
+}
+
+.pd-fit-line i {
+    position: absolute;
+    top: -5px;
+    width: 11px;
+    height: 11px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: #000;
+}
+
+.pd-fit-names {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #717478;
+}
+
+.pd-rows {
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pd-rows li {
+    padding: 14px 0;
+    border-bottom: 1px solid #d8d9da;
+}
+
+/* Product not found */
+
+.pd-missing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.pd-missing img {
+    width: 300px;
+    max-width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.pd-missing h1 {
+    font-size: 28px;
+    letter-spacing: 0;
+}
+
+@media (max-width: 768px) {
+    .pd-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pd-gallery {
+        flex-direction: column-reverse;
+    }
+
+    .pd-thumbs {
+        flex: none;
+        flex-direction: row;
+    }
+
+    .pd-thumb {
+        width: 56px;
+    }
+
+    .pd-info {
+        width: 100%;
+        margin-top: 24px;
+    }
+}
