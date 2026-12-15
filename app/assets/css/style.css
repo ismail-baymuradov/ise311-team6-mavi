@@ -252,3 +252,8 @@ select:focus {
         gap: 15px;
     }
 }
+
+/* Catalogue filters */
+.catalogue-filter-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 20px 0; }
+        .catalogue-filter-form label { display: block; margin-bottom: 4px; }
+        .catalogue-filter-form input, .catalogue-filter-form select { padding: 8px; }

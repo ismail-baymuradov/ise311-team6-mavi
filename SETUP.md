@@ -84,10 +84,7 @@ Initialization files:
 1. db/schema.sql
 2. db/seed.sql
 
-Initial product records:
-
-- ID 1: Marcus Jeans
-- ID 2: James Jeans
+The complete seed contains 30 products, 60 image rows and 150 demonstration size rows. IDs 1 and 2 are the original Marcus and James sample listings. See data/catalogue-metadata.csv for the new product mapping.
 
 ## 8. Access MySQL
 
@@ -129,9 +126,19 @@ Before starting your assigned work:
 
     git pull origin main
 
-If the SQL initialization files have changed,
-reset the local database after preserving any
-required local data.
+For a fresh clone, Docker initializes all 30 products automatically. For an existing database with exactly the original two products, use the one-time update below (do not run twice):
+
+    docker compose cp data/catalogue-additions.sql db:/tmp/catalogue-additions.sql
+    docker compose exec db mysql -u mavi_user -p --default-character-set=utf8mb4 mavi_shop
+
+At the MySQL prompt enter the local development password, then run:
+
+    SELECT COUNT(*) FROM products;
+    source /tmp/catalogue-additions.sql
+    SELECT COUNT(*) FROM products;
+    exit;
+
+Only run source if the initial count is 2 and the original seed is intact. Expect 30 afterwards. If the count is already 30, skip the import. For other counts, inspect the existing data before changing it. A volume reset is an alternative only after preserving required data.
 
 PHP, HTML, CSS, JavaScript and image changes
 are available immediately without rebuilding Docker.

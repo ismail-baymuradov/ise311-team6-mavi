@@ -152,8 +152,11 @@ Example:
 Retrieve the selected product using a prepared
 SQL statement.
 
-Preserve catalogue search and filters in the
-session so that returning restores the list.
+Products.php stores the state in the session as:
+
+    $_SESSION['catalogue'] = ['q' => ..., 'fit' => ..., 'color' => ...];
+
+Set Shopping.php Back to Products.php (no clear parameter) so the catalogue restores these values. Products.php?clear=1 resets all three. The complete seed contains IDs 1–30. The final ID mapping is in data/catalogue-metadata.csv, not the provisional collection order. See SETUP.md for the one-time update to existing two-product databases.
 
 ## 9. Basket Session Agreement
 
