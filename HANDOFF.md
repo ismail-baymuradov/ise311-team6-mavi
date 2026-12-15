@@ -292,7 +292,7 @@ The basket is recreated by using the website.
 
 From: Hakkı Emre Şamlıoğlu
 To: Tolga Karabulut
-GitHub commit: the commit that adds app/Shopping.php (git log -1 -- app/Shopping.php)
+GitHub commit: 64d373f
 
 Completed functionality: product details, photo
 gallery, size selection, Add to Basket, return to
@@ -327,7 +327,8 @@ Expected total: 3 x 1499.90 = 4499.70 TRY.
 Tests passed: T6, T7, T8. All 30 catalogue cards
 opened the correct product (30/30).
 
-Evidence for T12, which Tolga closes: after opening
+Evidence for T12, which Tolga has since recorded as
+passed: after opening
 product 23 from Regular + Blue, Back restored both
 filters and the same five products. A signed-out
 request for Shopping.php?id=1 went to Index.php.
@@ -337,12 +338,23 @@ Known issues:
 - The two photos of product 1 show different jeans
   (black, then blue). Product 2 has the same problem.
   The image files need replacing.
-- The Basket and View Basket links return 404 until
-  app/Summary.php exists.
 
-Report: Hakkı Emre's sections and class diagram are
-not in report/Project_Report.docx yet. They will be
-added separately. Agree on who edits the Word file
-first, because Git cannot merge two versions of it.
+Resolved: the Basket and View Basket links no longer
+return 404. Tolga added app/Summary.php in 4b4fffb.
 
-Next student's first task: create app/Summary.php.
+Report: Hakkı Emre's sections, Figures A6-A8 and the
+class diagram (Appendix C) are in
+report/Project_Report.docx since 5de3fbe. Hakkı Emre
+will still revise the wording of these sections.
+Agree on who edits the Word file first, because Git
+cannot merge two versions of it.
+
+Status on 15 December 2026: all four work packages are
+on main, and qa/test-log.csv records T1-T13 as passed.
+
+Next student's first task: complete the report parts
+still marked [Tolga] in report/Project_Report.docx:
+abstract, basket totals, management results, final
+test results, limitations, Sections 5 and 6, basket
+screenshots and the Appendix D test log. Then check
+the remaining bracketed notes and export the PDF.
