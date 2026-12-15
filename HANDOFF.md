@@ -340,4 +340,9 @@ Known issues:
 - The Basket and View Basket links return 404 until
   app/Summary.php exists.
 
+Report: Hakkı Emre's sections and class diagram are
+not in report/Project_Report.docx yet. They will be
+added separately. Agree on who edits the Word file
+first, because Git cannot merge two versions of it.
+
 Next student's first task: create app/Summary.php.
